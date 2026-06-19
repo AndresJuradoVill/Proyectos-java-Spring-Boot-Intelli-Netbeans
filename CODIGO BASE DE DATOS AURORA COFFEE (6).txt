@@ -1,0 +1,85 @@
+DROP TABLE IF EXISTS detalle_ventas;
+DROP TABLE IF EXISTS detalle_compras;
+DROP TABLE IF EXISTS compras;
+DROP TABLE IF EXISTS creacion;
+DROP TABLE IF EXISTS productos;
+DROP TABLE IF EXISTS materia_prima;
+DROP TABLE IF EXISTS ventas;
+DROP TABLE IF EXISTS proveedores;
+DROP TABLE IF EXISTS categorias;
+
+CREATE TABLE categorias (
+	id_categoria SERIAL PRIMARY KEY,
+	nombre_categoria VARCHAR (100) NOT NULL
+);
+
+CREATE TABLE proveedores (
+	id_proveedor SERIAL PRIMARY KEY,
+	nombre_proveedor VARCHAR (100) NOT NULL,
+	email VARCHAR (50) UNIQUE,
+	telefono VARCHAR (20),
+	ciudad VARCHAR (60),
+	direccion VARCHAR (40)
+);
+
+CREATE TABLE ventas (
+	id_venta SERIAL PRIMARY KEY,
+	fecha_venta DATE NOT NULL DEFAULT CURRENT_DATE,
+	total_venta NUMERIC (12, 2) NOT NULL
+);
+
+CREATE TABLE materia_prima (
+	id_materia SERIAL PRIMARY KEY,
+	nombre_materia VARCHAR (100) NOT NULL,
+	cantidad_materia INT NOT NULL,
+	unidad_medida VARCHAR (30) NOT NULL,
+	fecha_vencimiento DATE,
+	stock_actual INT NOT NULL CHECK (stock_actual >= 0),
+	stock_minimo INT NOT NULL CHECK (stock_minimo >= 0)
+);
+
+CREATE TABLE productos (
+	id_producto SERIAL PRIMARY KEY,
+	nombre_producto VARCHAR (100) NOT NULL,
+	descripcion_producto VARCHAR (200),
+	precio NUMERIC (10, 2) NOT NULL CHECK (precio >= 0),
+	id_categoria INT,
+	FOREIGN KEY (id_categoria) REFERENCES categorias (id_categoria)
+);
+
+CREATE TABLE creacion (
+	id_materia INT,
+	id_producto INT,
+	cantidad_utilizada INT NOT NULL CHECK (cantidad_utilizada >= 0),
+	PRIMARY KEY (id_materia, id_producto),
+	FOREIGN KEY (id_materia) REFERENCES materia_prima (id_materia),
+	FOREIGN KEY (id_producto) REFERENCES productos (id_producto)
+);
+
+CREATE TABLE compras (
+	id_compra SERIAL PRIMARY KEY,
+	fecha_compra DATE NOT NULL DEFAULT CURRENT_DATE,
+	total_compra NUMERIC (14, 2) NOT NULL,
+	id_proveedor INT,
+	FOREIGN KEY (id_proveedor) REFERENCES proveedores (id_proveedor)
+);
+
+CREATE TABLE detalle_compras (
+	id_detalle_compra SERIAL PRIMARY KEY,
+	cantidad_comprada INT NOT NULL CHECK (cantidad_comprada > 0),
+	precio_unitario NUMERIC(10,2) NOT NULL CHECK (precio_unitario >= 0),
+	id_compra INT,
+	id_materia INT,
+	FOREIGN KEY (id_compra) REFERENCES compras(id_compra),
+	FOREIGN KEY (id_materia) REFERENCES materia_prima(id_materia)
+);
+
+CREATE TABLE detalle_ventas (
+	id_detalle_venta SERIAL PRIMARY KEY,
+	cantidad_producto INT NOT NULL CHECK (cantidad_producto >= 0),
+	precio_unitario NUMERIC(10,2) NOT NULL CHECK (precio_unitario >= 0),
+	id_venta INT,
+	id_producto INT,
+	FOREIGN KEY (id_venta) REFERENCES ventas (id_venta),
+	FOREIGN KEY (id_producto) REFERENCES productos (id_producto)
+);
