@@ -1,0 +1,14 @@
+Trabajo en la implementación de la lógica de negocio, conexión con bases de datos y administración eficiente del flujo entre vistas, controladores y modelos. Además, desarrollo funcionalidades CRUD, gestión de sesiones, manejo de eventos, validaciones y optimización del flujo de datos dentro de las aplicaciones.
+
+Tecnologías y conceptos aplicados:
+
+☕ Desarrollo de aplicaciones en Java
+🏗️ Arquitectura MVC (Modelo - Vista - Controlador)
+🌐 Métodos HTTP (GET / POST)
+📝 Formularios y validación de datos
+🗄️ Integración y gestión de bases de datos
+🔄 Operaciones CRUD
+🔗 Conexión entre frontend y backend
+⚙️ Organización modular y escalabilidad del código
+📦 Gestión de rutas, controladores y lógica de negocio
+🧩 Desarrollo orientado a objetos (POO)
